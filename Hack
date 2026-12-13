@@ -1,0 +1,8 @@
+local function mkBtn(parent, y, txt, bg, fn)
+	local b = Instance.new("TextButton", parent)
+	b.Size, b.Position = UDim2.new(1, -12, 0, 25), UDim2.new(0, 6, 0, y)
+	b.BackgroundColor3, b.BorderSizePixel = bg, 0
+	b.Text, b.TextColor3, b.Font, b.TextScaled = txt, Color3.new(1, 1, 1), Enum.Font.GothamBold, true
+	b.MouseButton1Click:Connect(function() fn(b) end)
+	return b
+end
